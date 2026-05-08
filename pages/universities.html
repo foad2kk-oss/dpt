@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جامعات العلاج الطبيعي في فلوريدا</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <style>
+    .uni-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .uni-tab {
+      padding: 9px 20px;
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      transition: all .2s;
+    }
+    .uni-tab.active,
+    .uni-tab:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .uni-panel { display: none; }
+    .uni-panel.active { display: block; }
+
+    .uni-hero {
+      padding: 28px 32px;
+      color: #fff;
+      border-radius: 16px 16px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .uni-hero::after {
+      content: '';
+      position: absolute;
+      left: -30px; bottom: -30px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.07);
+    }
+    .uni-hero h2 { font-size: 1.4rem; font-weight: 900; margin-bottom: 4px; }
+    .uni-hero p  { font-size: .88rem; opacity: .85; }
+    .uni-hero .uni-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .uni-hero .uni-badges span {
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .uni-body {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      padding: 28px 32px;
+    }
+
+    .req-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    .req-table th, .req-table td {
+      padding: 11px 14px;
+      font-size: .86rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+    .req-table th { background: var(--light); font-weight: 800; color: var(--primary); }
+    .req-table td:first-child { font-weight: 700; color: var(--muted); }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .pros, .cons {
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .pros { background: #f0fdf4; border: 1px solid #86efac; }
+    .cons { background: #fff7ed; border: 1px solid #fed7aa; }
+    .pros h4 { color: #15803d; font-size: .88rem; margin-bottom: 8px; }
+    .cons h4 { color: #c2410c; font-size: .88rem; margin-bottom: 8px; }
+    .pros ul, .cons ul { list-style: none; }
+    .pros ul li, .cons ul li {
+      font-size: .82rem;
+      padding: 4px 0;
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+    .pros ul li::before { content: '✓'; color: #16a34a; font-weight: 900; flex-shrink: 0; }
+    .cons ul li::before { content: '!'; color: #c2410c; font-weight: 900; flex-shrink: 0; }
+
+    .apply-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: .9rem;
+      transition: opacity .2s;
+    }
+    .apply-btn:hover { opacity: .85; }
+
+    .prog-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .prog-pill {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    @media(max-width:600px){
+      .pros-cons { grid-template-columns: 1fr; }
+      .uni-hero, .uni-body { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-person-walking"></i></div>
+      <div class="logo-text">
+        <h1>جامعات العلاج الطبيعي</h1>
+        <p>دليل تفصيلي بجامعات فلوريدا</p>
+      </div>
+    </div>
+    <nav>
+      <a href="../index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+    </nav>
+  </div>
+</header>
+
+<section style="padding:60px 20px;">
+  <div class="container">
+    <div class="section-title">
+      <h2>جامعات العلاج الطبيعي في فلوريدا</h2>
+      <p>دليل تفصيلي لكل جامعة — المتطلبات والبرامج والمزايا</p>
+      <div class="line"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="uni-tabs">
+      <button class="uni-tab active" onclick="showUni('nsu',this)">NSU فورت لودرديل</button>
+      <button class="uni-tab" onclick="showUni('fiu',this)">FIU ميامي</button>
+      <button class="uni-tab" onclick="showUni('usf',this)">USF تامبا</button>
+      <button class="uni-tab" onclick="showUni('uf',this)">UF غينسفيل</button>
+      <button class="uni-tab" onclick="showUni('fgcu',this)">FGCU فورت مايرز</button>
+      <button class="uni-tab" onclick="showUni('um',this)">UM ميامي</button>
+      <button class="uni-tab" onclick="showUni('pba',this)">PBA ويست بالم</button>
+    </div>
+
+    <!-- ══ NSU ══ -->
+    <div class="uni-panel active" id="uni-nsu">
+      <div class="uni-hero" style="background:linear-gradient(135deg,#0a4d2e,#1a8f52)">
+        <h2>Nova Southeastern University — NSU</h2>
+        <p>Fort Lauderdale, Florida | أكبر جامعة خاصة في الجنوب الشرقي</p>
+        <div class="uni-badges">
+          <span>CAPTE معتمد</span><span>طلاب دوليون مرحّب بهم</span><span>DPT + PhD</span>
+        </div>
+      </div>
+      <div class="uni-body">
+        <div class="prog-pills">
+          <span class="prog-pill tag-green">DPT — 3 سنوات</span>
+          <span class="prog-pill tag-purple">PhD — أبحاث</span>
+          <span class="prog-pill tag-blue">tDPT — انتقالي</span>
+        </div>
+        <table class="req-table">
+          <thead><tr><th>المتطلب</th><th>الحد الأدنى</th><th>الموصى به</th></tr></thead>
+          <tbody>
+            <tr><td>GPA</td><td>3.0</td><td>3.5+</td></tr>
+            <tr><td>TOEFL iBT</td><td>80</td><td>90+</td></tr>
+            <tr><td>IELTS</td><td>6.5</td><td>7.0+</td></tr>
+            <tr><td>ساعات سريرية</td><td>80 ساعة</td><td>150+ ساعة</td></tr>
+            <tr><td>توصيات LOR</td><td>3 رسائل</td><td>من PT أمريكي</td></tr>
+            <tr><td>رسوم التقديم</td><td>$50</td><td>عبر PTCAS</td></tr>
+            <tr><td>الرسوم السنوية</td><td colspan="2">~$32,000</td></tr>
+          </tbody>
+        </table>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>✅ المزايا</h4>
+            <ul>
+              <li>قبول واسع للطلاب الدوليين</li>
+              <li>مستشفيات تدريبية كبيرة بالقرب</li>
+              <li>برنامج دعم للطلاب الأجانب</li>
+              <li>tDPT أونلاين متاح</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>⚠️ التحديات</h4>
+            <ul>
+              <li>رسوم مرتفعة نسبياً</li>
+              <li>المنافسة شديدة على القبول</li>
+              <li>تكلفة المعيشة في فورت لودرديل مرتفعة</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.nova.edu/pt" target="_blank" class="apply-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> التقديم عبر PTCAS — nova.edu/pt
+        </a>
+      </div>
+    </div>
+
+    <!-- ══ FIU ══ -->
+    <div class="uni-panel" id="uni-fiu">
+      <div class="uni-hero" style="background:linear-gradient(135deg,#0a2d6e,#1d4ed8)">
+        <h2>Florida International University — FIU</h2>
+        <p>Miami, Florida | جامعة حكومية بحرم واسع في ميامي</p>
+        <div class="uni-badges">
+          <span>CAPTE معتمد</span><span>رسوم معقولة</span><span>DPT</span>
+        </div>
+      </div>
+      <div class="uni-body">
+        <div class="prog-pills">
+          <span class="prog-pill tag-green">DPT — 3 سنوات</span>
+        </div>
+        <table class="req-table">
+          <thead><tr><th>المتطلب</th><th>الحد الأدنى</th><th>الموصى به</th></tr></thead>
+          <tbody>
+            <tr><td>GPA</td><td>3.2</td><td>3.6+</td></tr>
+            <tr><td>TOEFL iBT</td><td>80</td><td>90+</td></tr>
+            <tr><td>IELTS</td><td>6.5</td><td>7.0+</td></tr>
+            <tr><td>ساعات سريرية</td><td>100 ساعة</td><td>200+ ساعة</td></tr>
+            <tr><td>توصيات LOR</td><td>3 رسائل</td><td>اثنتان من PT</td></tr>
+            <tr><td>الرسوم السنوية</td><td colspan="2">~$18,000 (حكومية)</td></tr>
+          </tbody>
+        </table>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>✅ المزايا</h4>
+            <ul>
+              <li>رسوم دراسية منخفضة (حكومية)</li>
+              <li>بيئة متعددة الثقافات — كثير عرب ومصريين</li>
+              <li>مستشفيات Jackson Memorial بالقرب</li>
+              <li>تخصصات متعددة داخل البرنامج</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>⚠️ التحديات</h4>
+            <ul>
+              <li>منافسة عالية — عدد محدود للقبول</li>
+              <li>تكلفة المعيشة في ميامي مرتفعة جداً</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://cnhs.fiu.edu/pt" target="_blank" class="apply-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> التقديم عبر PTCAS — cnhs.fiu.edu
+        </a>
+      </div>
+    </div>
+
+    <!-- ══ USF ══ -->
+    <div class="uni-panel" id="uni-usf">
+      <div class="uni-hero" style="background:linear-gradient(135deg,#1a3a0a,#3a7d11)">
+        <h2>University of South Florida — USF</h2>
+        <p>Tampa, Florida | من أكبر جامعات فلوريدا بمستشفى جامعي متكامل</p>
+        <div class="uni-badges">
+          <span>CAPTE معتمد</span><span>بحث علمي متميز</span><span>DPT + PhD</span>
+        </div>
+      </div>
+      <div class="uni-body">
+        <div class="prog-pills">
+          <span class="prog-pill tag-green">DPT — 3 سنوات</span>
+          <span class="prog-pill tag-purple">PhD — بحثي</span>
+        </div>
+        <table class="req-table">
+          <thead><tr><th>المتطلب</th><th>الحد الأدنى</th><th>الموصى به</th></tr></thead>
+          <tbody>
+            <tr><td>GPA</td><td>3.0</td><td>3.5+</td></tr>
+            <tr><td>TOEFL iBT</td><td>79</td><td>90+</td></tr>
+            <tr><td>IELTS</td><td>6.5</td><td>7.0+</td></tr>
+            <tr><td>ساعات سريرية</td><td>80 ساعة</td><td>150+ ساعة</td></tr>
+            <tr><td>توصيات LOR</td><td>3 رسائل</td><td>أكاديمية + مهنية</td></tr>
+            <tr><td>الرسوم السنوية</td><td colspan="2">~$20,000</td></tr>
+          </tbody>
+        </table>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>✅ المزايا</h4>
+            <ul>
+              <li>مستشفى USF Health للتدريب</li>
+              <li>برنامج PhD قوي مع منح بحثية</li>
+              <li>تامبا مدينة اقتصادية بتكلفة معيشة معقولة</li>
+              <li>تنوع كبير في حالات التدريب</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>⚠️ التحديات</h4>
+            <ul>
+              <li>المنافسة شديدة على برنامج DPT</li>
+              <li>بعض التخصصات تتطلب خبرة بحثية مسبقة</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://health.usf.edu/pt" target="_blank" class="apply-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> التقديم عبر PTCAS — health.usf.edu
+        </a>
+      </div>
+    </div>
+
+    <!-- ══ UF ══ -->
+    <div class="uni-panel" id="uni-uf">
+      <div class="uni-hero" style="background:linear-gradient(135deg,#3d1a00,#f07c00)">
+        <h2>University of Florida — UF</h2>
+        <p>Gainesville, Florida | الجامعة الحكومية الأولى في فلوريدا — مصنّفة ضمن أفضل 10 أمريكياً</p>
+        <div class="uni-badges">
+          <span>CAPTE معتمد</span><span>أرخص رسوم</span><span>DPT + PhD</span>
+        </div>
+      </div>
+      <div class="uni-body">
+        <div class="prog-pills">
+          <span class="prog-pill tag-green">DPT — 3 سنوات</span>
+          <span class="prog-pill tag-purple">PhD — بحثي</span>
+        </div>
+        <table class="req-table">
+          <thead><tr><th>المتطلب</th><th>الحد الأدنى</th><th>الموصى به</th></tr></thead>
+          <tbody>
+            <tr><td>GPA</td><td>3.3</td><td>3.7+</td></tr>
+            <tr><td>TOEFL iBT</td><td>80</td><td>95+</td></tr>
+            <tr><td>IELTS</td><td>6.5</td><td>7.5+</td></tr>
+            <tr><td>ساعات سريرية</td><td>100 ساعة</td><td>200+ ساعة</td></tr>
+            <tr><td>توصيات LOR</td><td>3 رسائل</td><td>اثنتان أكاديميتان</td></tr>
+            <tr><td>الرسوم السنوية</td><td colspan="2">~$15,000 (حكومية)</td></tr>
+          </tbody>
+        </table>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>✅ المزايا</h4>
+            <ul>
+              <li>أقل رسوم بين الجامعات المعتمدة</li>
+              <li>تصنيف عالٍ وسمعة أكاديمية ممتازة</li>
+              <li>Shands Hospital للتدريب السريري</li>
+              <li>منح بحثية للـ PhD تغطي الرسوم</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>⚠️ التحديات</h4>
+            <ul>
+              <li>الأعلى تنافسيةً في فلوريدا</li>
+              <li>Gainesville مدينة صغيرة نسبياً</li>
+              <li>عدد القبول محدود جداً</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://phhp.ufl.edu/pt" target="_blank" class="apply-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> التقديم عبر PTCAS — phhp.ufl.edu
+        </a>
+      </div>
+    </div>
+
+    <!-- ══ FGCU ══ -->
+    <div class="uni-panel" id="uni-fgcu">
+      <div class="uni-hero" style="background:linear-gradient(135deg,#003366,#0066cc)">
+        <h2>Florida Gulf Coast University — FGCU</h2>
+        <p>Fort Myers, Florida | جامعة حكومية شابة في جنوب غرب فلوريدا</p>
+        <div class="uni-badges">
+          <span>CAPTE معتمد</span><span>بيئة هادئة</span><span>DPT</span>
+        </div>
+      </div>
+      <div class="uni-body">
+        <div class="prog-pills">
+          <span class="prog-pill tag-green">DPT — 3 سنوات</span>
+        </div>
+        <table class="req-table">
+          <thead><tr><th>المتطلب</th><th>الحد الأدنى</th><th>الموصى به</th></tr></thead>
+          <tbody>
+            <tr><td>GPA</td><td>3.0</td><td>3.4+</td></tr>
+            <tr><td>TOEFL iBT</td><td>79</td><td>88+</td></tr>
+            <tr><td>IELTS</td><td>6.5</td><td>7.0+</td></tr>
+            <tr><td>ساعات سريرية</td><td>80 ساعة</td><td>120+ ساعة</td></tr>
+            <tr><td>توصيات LOR</td><td>3 رسائل</td><td>متنوعة</td></tr>
+            <tr><td>الرسوم السنوية</td><td colspan="2">~$16,000</td></tr>
+          </tbody>
+        </table>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>✅ المزايا</h4>
+            <ul>
+              <li>منافسة أقل حدة — فرص قبول أعلى</li>
+              <li>تكلفة معيشة منخفضة في فورت مايرز</li>
+              <li>بيئة هادئة مناسبة للتركيز</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>⚠️ التحديات</h4>
+            <ul>
+              <li>تصنيف أقل من UF وUSF</li>
+              <li>فرص عمل في المدينة أقل تنوعاً</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.fgcu.edu/mariebrobst" target="_blank" class="apply-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> التقديم عبر PTCAS — fgcu.edu
+        </a>
+      </div>
+    </div>
+
+    <!-- ══ UM ══ -->
+    <div class="uni-panel" id="uni-um">
+      <div class="uni-hero" style="background:linear-gradient(135deg,#6b0000,#c2102a)">
+        <h2>University of Miami — UM</h2>
+        <p>Coral Gables, Florida | جامعة بحثية مرموقة في قلب ميامي</p>
+        <div class="uni-badges">
+          <span>CAPTE معتمد</span><span>بحث متقدم</span><span>DPT + PhD</span>
+        </div>
+      </div>
+      <div class="uni-body">
+        <div class="prog-pills">
+          <span class="prog-pill tag-green">DPT — 3 سنوات</span>
+          <span class="prog-pill tag-purple">PhD — بحثي</span>
+        </div>
+        <table class="req-table">
+          <thead><tr><th>المتطلب</th><th>الحد الأدنى</th><th>الموصى به</th></tr></thead>
+          <tbody>
+            <tr><td>GPA</td><td>3.2</td><td>3.7+</td></tr>
+            <tr><td>TOEFL iBT</td><td>80</td><td>100+</td></tr>
+            <tr><td>IELTS</td><td>6.5</td><td>7.5+</td></tr>
+            <tr><td>ساعات سريرية</td><td>100 ساعة</td><td>200+ ساعة</td></tr>
+            <tr><td>توصيات LOR</td><td>3 رسائل</td><td>من أساتذة UM أفضل</td></tr>
+            <tr><td>الرسوم السنوية</td><td colspan="2">~$38,000</td></tr>
+          </tbody>
+        </table>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>✅ المزايا</h4>
+            <ul>
+              <li>UHealth / Jackson Memorial للتدريب</li>
+              <li>شبكة خريجين واسعة ومؤثرة</li>
+              <li>بحوث رائدة في إعادة التأهيل العصبي</li>
+              <li>تصنيف أكاديمي عالٍ جداً</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>⚠️ التحديات</h4>
+            <ul>
+              <li>أعلى رسوم بين جامعات فلوريدا</li>
+              <li>منافسة حادة جداً</li>
+              <li>تكلفة المعيشة في كورال جيبلز باهظة</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.pt.miami.edu" target="_blank" class="apply-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> التقديم عبر PTCAS — pt.miami.edu
+        </a>
+      </div>
+    </div>
+
+    <!-- ══ PBA ══ -->
+    <div class="uni-panel" id="uni-pba">
+      <div class="uni-hero" style="background:linear-gradient(135deg,#2d1b69,#7c3aed)">
+        <h2>Palm Beach Atlantic University — PBA</h2>
+        <p>West Palm Beach, Florida | جامعة مسيحية خاصة بطابع مجتمعي دافئ</p>
+        <div class="uni-badges">
+          <span>CAPTE معتمد</span><span>مجتمع صغير</span><span>DPT</span>
+        </div>
+      </div>
+      <div class="uni-body">
+        <div class="prog-pills">
+          <span class="prog-pill tag-green">DPT — 3 سنوات</span>
+        </div>
+        <table class="req-table">
+          <thead><tr><th>المتطلب</th><th>الحد الأدنى</th><th>الموصى به</th></tr></thead>
+          <tbody>
+            <tr><td>GPA</td><td>3.0</td><td>3.3+</td></tr>
+            <tr><td>TOEFL iBT</td><td>79</td><td>85+</td></tr>
+            <tr><td>IELTS</td><td>6.5</td><td>6.5+</td></tr>
+            <tr><td>ساعات سريرية</td><td>80 ساعة</td><td>100+ ساعة</td></tr>
+            <tr><td>توصيات LOR</td><td>3 رسائل</td><td>PT + أكاديمي</td></tr>
+            <tr><td>الرسوم السنوية</td><td colspan="2">~$28,000</td></tr>
+          </tbody>
+        </table>
+        <div class="pros-cons">
+          <div class="pros">
+            <h4>✅ المزايا</h4>
+            <ul>
+              <li>بيئة دراسية داعمة وصغيرة</li>
+              <li>نسبة قبول أعلى نسبياً</li>
+              <li>ويست بالم بيتش مدينة جميلة</li>
+            </ul>
+          </div>
+          <div class="cons">
+            <h4>⚠️ التحديات</h4>
+            <ul>
+              <li>طابع ديني قد لا يناسب الجميع</li>
+              <li>شبكة خريجين أصغر</li>
+              <li>رسوم مرتفعة نسبةً للحجم</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://www.pba.edu/dpt" target="_blank" class="apply-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> التقديم عبر PTCAS — pba.edu/dpt
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>
+    <strong>PT Florida للمصريين</strong> — معلومات للأغراض التعليمية فقط.
+    تحقق من <a href="https://www.ptcas.org" target="_blank">PTCAS.org</a> للمتطلبات الرسمية.
+  </p>
+</footer>
+
+<script>
+function showUni(id, btn) {
+  document.querySelectorAll('.uni-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.uni-tab').forEach(function(t)  { t.classList.remove('active'); });
+  document.getElementById('uni-' + id).classList.add('active');
+  btn.classList.add('active');
+  btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
